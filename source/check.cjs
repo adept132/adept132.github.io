@@ -9,13 +9,15 @@ const map=live?rd(path.join(dir,'sitemap.xml')):''
 const base=live?map.match(/<loc>(.*?)<\/loc>/)[1]:''
 for(const file of ['index.html','ru/index.html','kadr/index.html','ru/kadr/index.html','404.html']){
  const f=path.join(dir,file),src=rd(f)
+ const locale=file.startsWith('ru/')?'ru/':''
+ const demo=product+locale+'#demo'
  assert.equal((src.match(/<h1>/g)||[]).length,1)
  assert(!src.includes('mailto:'))
  const index=live&&file!=='404.html'
  assert.equal(src.includes('noindex'),!index)
  for(let [,img] of src.matchAll(/<img ([^>]+)>/g))assert(img.includes('alt='))
  for(let [,name] of src.matchAll(/(?:src|href)="([^"]+)"/g)){
-  if([gh,repo,repo+'/releases/latest',product,product+'ru/'].includes(name)||name.startsWith('#'))continue
+  if([gh,repo,repo+'/releases/latest',demo].includes(name)||name.startsWith('#'))continue
   const x=name.split('#')[0]
   if(x.startsWith('https://'))assert(live&&x.startsWith(base),x)
   const local=live&&x.startsWith(base)?path.join(dir,x.slice(base.length)):path.resolve(path.dirname(f),x)
@@ -23,7 +25,13 @@ for(const file of ['index.html','ru/index.html','kadr/index.html','ru/kadr/index
   if(!fs.statSync(local).isDirectory())assert(fs.readdirSync(path.dirname(local)).includes(path.basename(local)))
  }
  if(file.includes('kadr/')){
-  for(const dest of [product+(file.startsWith('ru/')?'ru/':''),repo,repo+'/releases/latest']) assert(src.includes('href="'+dest+'"'))
+  for(const dest of [demo,repo,repo+'/releases/latest']) assert(src.includes('href="'+dest+'"'))
+ }else if(file!=='404.html'){
+  const actions=src.match(/<div class="destinations">([\s\S]*?)<\/div>/)?.[1]
+  assert(actions,'Missing demo and case links in '+file)
+  const home=new URL(file,base||'file:///preview/')
+  const links=[...actions.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m=>new URL(m[1],home).href)
+  assert.deepEqual(links,[demo,new URL(live?'kadr/':'kadr/index.html',home).href])
  }
  if(!index)continue
  assert(!src.includes('index.html'))

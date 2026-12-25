@@ -17,13 +17,13 @@ function make(ru,study,miss=false){
  result:l('Two screenshots, one request','Два снимка, один запрос'),
  alt:l('Kadr AI app icon','Значок приложения Кадр AI'),
  title:l('How Kadr AI groups screenshots','Как Кадр AI объединяет снимки'),
- link:up+loc+'kadr/'+page, demo:product+loc
+ link:up+loc+'kadr/'+page, demo:product+loc+'#demo'
  }
  const title=miss?'404 · Adept':study?k.title+' — Adept (@adept132)':l('Adept (@adept132) — Android and Windows developer','Adept (@adept132) — разработчик приложений для Android и Windows')
  const bio=l('I build tools for Android and Windows. With Kadr AI, you can ask about a problem without leaving your textbook.','Создаю инструменты для Android и Windows. В Кадр AI можно разобрать задачу, не покидая учебник.')
  const desc=study?k.detail:bio
  const person={'@type':'Person','@id':live+'#adept',name:'Adept',alternateName:'adept132',url:live,image:live+'assets/avatar-420.png',sameAs:[gh],jobTitle:l('Independent software developer','Независимый разработчик приложений')}
- const ld={'@context':'https://schema.org','@type':study?'Article':'ProfilePage',inLanguage:lang,url:live+dir,...study?{headline:k.title,author:person,about:{'@type':'SoftwareApplication',name:k.name,operatingSystem:'Android, Windows',softwareVersion:k.version,url:k.demo},description:desc}:{mainEntity:person}}
+ const ld={'@context':'https://schema.org','@type':study?'Article':'ProfilePage',inLanguage:lang,url:live+dir,...study?{headline:k.title,author:person,about:{'@type':'SoftwareApplication',name:k.name,operatingSystem:'Android, Windows',softwareVersion:k.version,url:product+loc},description:desc}:{mainEntity:person}}
  let meta=!live||miss?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${live+dir}"><link rel="alternate" hreflang="ru" href="${live}ru/${sub}"><link rel="alternate" hreflang="en" href="${live+sub}"><link rel="alternate" hreflang="x-default" href="${live+sub}"><meta property="og:url" content="${live+dir}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${live}assets/social.png"><meta property="og:image:alt" content="Adept"><meta property="og:type" content="${study?'article':'website'}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(ld)}</script>`
  if(live&&!miss&&!dir){
   const checks={
@@ -49,7 +49,10 @@ function make(ru,study,miss=false){
  <p>1. ${l('Find the slope b.','Найдите наклон b.')}</p><p>2. ${l('Calculate R².','Вычислите R².')}</p></div>
  <div class="answer"><img src="${asset}kadr.svg" width="34" height="34" alt=""><div><b>${k.name}</b><div>1. b = −2.25 &nbsp; &nbsp; 2. R² = 56.25%</div></div></div></div>`
  let body=`<div class="hero wrap"><div><h1><img src="${asset}wordmark.svg" width="359" height="122" alt="Adept"></h1><p>${bio}</p>
- <a class="button" href="${k.link}">${l('Explore Kadr AI','Как работает Кадр AI')} <span>↗</span></a></div><img class="art" src="${asset}axis.svg" width="760" height="600" alt=""></div>
+ <div class="destinations">
+ <a class="button" href="${k.demo}"><img src="${asset}kadr.svg" width="28" height="28" alt="">${l('Kadr AI demo','Демо Кадра AI')} <span aria-hidden="true">↗</span></a>
+ <a class="more" href="${k.link}">${l('Auto-grouping','Об автосборе')} <span aria-hidden="true">→</span></a>
+ </div></div><img class="art" src="${asset}axis.svg" width="760" height="600" alt=""></div>
  <section class="paper" id="work"><div class="wrap split"><div>${icon}<h2>${k.result}</h2><p>${k.issue} ${k.detail}</p>
  <a class="read" href="${k.link}">${read} →</a></div><div>${sample}<small>${l('Illustration with a prepared answer.','Иллюстрация с подготовленным ответом.')}</small></div></div></section>
  <section id="about" class="wrap about"><h2>${about}</h2><div><p>${l('I’m Adept, an independent developer. I work on screen capture, on-device text recognition and search. In Kadr AI, these pieces help students work through questions using their own notes.','Я Adept, независимый разработчик. Работаю с захватом экрана, локальным распознаванием текста и поиском. В Кадр AI эти технологии помогают разбирать задания с опорой на собственные конспекты.')}</p><a class="read" href="${gh}">@adept132 ↗</a></div></section>`
