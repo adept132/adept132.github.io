@@ -32,8 +32,8 @@ function make(ru,study,miss=false){
  }
  const about=l('About','Об авторе'),work=l('Work','Проекты'),read=l('Read the case study','Читать разбор')
  let header=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}">${meta}<link rel="icon" href="${asset}avatar.svg"><link rel="stylesheet" href="${asset}style.css"></head>
- <body><a class="skip" href="#main">${l('Skip to content','К содержанию')}</a><header><div class="wrap bar"><a class="brand" href="${home}" aria-label="Adept"><img src="${asset}avatar.svg" width="42" height="42" alt="">adept132</a>
- <nav><a href="${home}#work">${work}</a><a href="${home}#about">${about}</a><a class="gh" href="${gh}">GitHub ↗</a><a class="lang" hreflang="${l('ru','en')}" href="${up+l('ru/','')+sub+page}" aria-label="${l('Русский','English')}">${l('RU','EN')}</a></nav></div></header><main id="main">`
+ <body><a class="skip" href="#main">${l('Skip to content','К содержанию')}</a><header><div class="wrap bar"><a class="brand" href="${home}"><img src="${asset}avatar.svg" width="42" height="42" alt="">adept132</a>
+ <nav><a href="${home}#work">${work}</a><a href="${home}#about">${about}</a><a class="gh" href="${gh}">GitHub ↗</a><a class="lang" hreflang="${l('ru','en')}" href="${up+l('ru/','')+sub+page}" aria-label="${l('RU · Русский','EN · English')}">${l('RU','EN')}</a></nav></div></header><main id="main">`
  const footer=`</main><footer><div class="wrap"><span>Adept &nbsp; / &nbsp; @adept132</span><a href="${gh}">GitHub ↗</a></div></footer></body></html>`
  const icon=`<div class="app"><img width="40" height="40" src="${asset}kadr.svg" alt="${k.alt}"> ${k.name}</div>`
  const sample=`<div class="sample"><div class="sheet"><div class="sheethead">${l('Econometrics','Эконометрика')} <span>01</span></div>
