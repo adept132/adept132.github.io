@@ -25,10 +25,17 @@ function make(ru,study,miss=false){
  const person={'@type':'Person','@id':live+'#adept',name:'Adept',alternateName:'adept132',url:live,image:live+'assets/avatar-420.png',sameAs:[gh],jobTitle:l('Independent software developer','Независимый разработчик приложений')}
  const ld={'@context':'https://schema.org','@type':study?'Article':'ProfilePage',inLanguage:lang,url:live+dir,...study?{headline:k.title,author:person,about:{'@type':'SoftwareApplication',name:k.name,operatingSystem:'Android, Windows',softwareVersion:k.version,url:k.demo},description:desc}:{mainEntity:person}}
  let meta=!live||miss?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${live+dir}"><link rel="alternate" hreflang="ru" href="${live}ru/${sub}"><link rel="alternate" hreflang="en" href="${live+sub}"><link rel="alternate" hreflang="x-default" href="${live+sub}"><meta property="og:url" content="${live+dir}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${live}assets/social.png"><meta property="og:image:alt" content="Adept"><meta property="og:type" content="${study?'article':'website'}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(ld)}</script>`
- if(live&&!miss&&!dir&&process.env.GOOGLE_VERIFICATION){
-  const value=process.env.GOOGLE_VERIFICATION
-  if(!/^[a-zA-Z0-9_-]{15,120}$/.test(value))throw Error('Unexpected verification value')
-  meta+='<meta name="google-site-verification" content="'+value+'">'
+ if(live&&!miss&&!dir){
+  const checks={
+   'google-site-verification':process.env.GOOGLE_VERIFICATION,
+   'yandex-verification':process.env.YANDEX_VERIFICATION,
+   'msvalidate.01':process.env.BING_VERIFICATION
+  }
+  for(const [name,value] of Object.entries(checks)){
+   if(!value)continue
+   if(!/^[a-zA-Z0-9_-]{15,120}$/.test(value))throw Error('Unexpected verification value')
+   meta+='<meta name="'+name+'" content="'+value+'">'
+  }
  }
  const about=l('About','Об авторе'),work=l('Work','Проекты'),read=l('Read the case study','Читать разбор')
  let header=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}">${meta}<link rel="icon" href="${asset}avatar.svg"><link rel="stylesheet" href="${asset}style.css"></head>
